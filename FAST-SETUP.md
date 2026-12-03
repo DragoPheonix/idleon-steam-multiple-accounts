@@ -53,7 +53,16 @@ Open Notepad or Notepad++.
 
 ### Account 1
 
-Use the checked-in [`IdleOn - Main Account.vbs`](<IdleOn - Main Account.vbs>) file. Edit its `Exe` variable to point to your real `LegendsOfIdleon.exe`. The launcher checks the path and creates its profile folder automatically.
+Paste:
+
+```vbscript
+Set WshShell = CreateObject("WScript.Shell")
+
+Exe = "C:\PATH\TO\LegendsOfIdleon.exe"
+AppData = WshShell.ExpandEnvironmentStrings("%APPDATA%")
+
+WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account1""", 1, False
+```
 
 Save as:
 
@@ -61,7 +70,16 @@ Save as:
 
 ### Account 2
 
-Use the checked-in [`IdleOn - Second Account.vbs`](<IdleOn - Second Account.vbs>) file. Edit its `Exe` variable to point to the same game executable. The launcher checks the path and creates its profile folder automatically.
+Paste:
+
+```vbscript
+Set WshShell = CreateObject("WScript.Shell")
+
+Exe = "C:\PATH\TO\LegendsOfIdleon.exe"
+AppData = WshShell.ExpandEnvironmentStrings("%APPDATA%")
+
+WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account2""", 1, False
+```
 
 Save as:
 
@@ -95,7 +113,20 @@ Log into the second account, let it load, then close the game.
 
 ## 5. Make a one-click launcher for both
 
-Use the checked-in [`IdleOn - Both Accounts.vbs`](<IdleOn - Both Accounts.vbs>) file. Edit its `Exe` variable to point to your game's executable. It checks the executable and creates both profile folders before launching.
+Create another VBS file with:
+
+```vbscript
+Set WshShell = CreateObject("WScript.Shell")
+
+Exe = "C:\PATH\TO\LegendsOfIdleon.exe"
+AppData = WshShell.ExpandEnvironmentStrings("%APPDATA%")
+
+WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account1""", 1, False
+
+WScript.Sleep 5000
+
+WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account2""", 1, False
+```
 
 Save it as:
 
@@ -105,7 +136,13 @@ Double-click this file whenever you want to start both accounts.
 
 ## 6. Add more accounts
 
-For Account 3, copy [`IdleOn - Account Template.vbs`](<IdleOn - Account Template.vbs>) and change its profile folder from `IdleOn-Account4` to `IdleOn-Account3`.
+For Account 3, copy an account launcher and change only:
+
+`IdleOn-Account2`
+
+to:
+
+`IdleOn-Account3`
 
 For Account 4, use:
 
@@ -129,7 +166,7 @@ to:
 WScript.Sleep 8000
 ```
 
-The number is milliseconds, so `5000` = 5 seconds. This is a fixed delay, not a check that the first game has fully loaded.
+The number is milliseconds, so `5000` = 5 seconds.
 
 ## 8. Keep these files safe
 
