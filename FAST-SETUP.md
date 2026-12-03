@@ -53,16 +53,7 @@ Open Notepad or Notepad++.
 
 ### Account 1
 
-Paste:
-
-```vbscript
-Set WshShell = CreateObject("WScript.Shell")
-
-Exe = "C:\PATH\TO\LegendsOfIdleon.exe"
-AppData = WshShell.ExpandEnvironmentStrings("%APPDATA%")
-
-WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account1""", 1, False
-```
+Use the checked-in [`IdleOn - Main Account.vbs`](<IdleOn - Main Account.vbs>) file. Edit its `Exe` variable to point to your real `LegendsOfIdleon.exe`. The launcher checks the path and creates its profile folder automatically.
 
 Save as:
 
@@ -70,16 +61,7 @@ Save as:
 
 ### Account 2
 
-Paste:
-
-```vbscript
-Set WshShell = CreateObject("WScript.Shell")
-
-Exe = "C:\PATH\TO\LegendsOfIdleon.exe"
-AppData = WshShell.ExpandEnvironmentStrings("%APPDATA%")
-
-WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account2""", 1, False
-```
+Use the checked-in [`IdleOn - Second Account.vbs`](<IdleOn - Second Account.vbs>) file. Edit its `Exe` variable to point to the same game executable. The launcher checks the path and creates its profile folder automatically.
 
 Save as:
 
@@ -113,20 +95,7 @@ Log into the second account, let it load, then close the game.
 
 ## 5. Make a one-click launcher for both
 
-Create another VBS file with:
-
-```vbscript
-Set WshShell = CreateObject("WScript.Shell")
-
-Exe = "C:\PATH\TO\LegendsOfIdleon.exe"
-AppData = WshShell.ExpandEnvironmentStrings("%APPDATA%")
-
-WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account1""", 1, False
-
-WScript.Sleep 5000
-
-WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account2""", 1, False
-```
+Use the checked-in [`IdleOn - Both Accounts.vbs`](<IdleOn - Both Accounts.vbs>) file. Edit its `Exe` variable to point to your game's executable. It checks the executable and creates both profile folders before launching.
 
 Save it as:
 
