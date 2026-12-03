@@ -119,7 +119,16 @@ Do this for each launcher.
 
 ### Account 1
 
-Use the checked-in [`IdleOn - Main Account.vbs`](<IdleOn - Main Account.vbs>) launcher. Edit its `Exe` variable to point to your real `LegendsOfIdleon.exe`. It checks the path and creates the Account 1 profile folder automatically.
+The complete file should look like this:
+
+```vbscript
+Set WshShell = CreateObject("WScript.Shell")
+
+Exe = "C:\PATH\TO\LegendsOfIdleon.exe"
+AppData = WshShell.ExpandEnvironmentStrings("%APPDATA%")
+
+WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account1""", 1, False
+```
 
 Save it as:
 
@@ -127,7 +136,16 @@ Save it as:
 
 ### Account 2
 
-Use the checked-in [`IdleOn - Second Account.vbs`](<IdleOn - Second Account.vbs>) launcher. Edit its `Exe` variable to point to the same game executable. It checks the path and creates the Account 2 profile folder automatically.
+The complete file should look like this:
+
+```vbscript
+Set WshShell = CreateObject("WScript.Shell")
+
+Exe = "C:\PATH\TO\LegendsOfIdleon.exe"
+AppData = WshShell.ExpandEnvironmentStrings("%APPDATA%")
+
+WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account2""", 1, False
+```
 
 Save it as:
 
@@ -135,13 +153,26 @@ Save it as:
 
 ### Start both accounts
 
-Use the checked-in [`IdleOn - Both Accounts.vbs`](<IdleOn - Both Accounts.vbs>) launcher. Edit its `Exe` variable to point to your game's executable. It checks the path and creates both profile folders before launching.
+The complete file should look like this:
+
+```vbscript
+Set WshShell = CreateObject("WScript.Shell")
+
+Exe = "C:\PATH\TO\LegendsOfIdleon.exe"
+AppData = WshShell.ExpandEnvironmentStrings("%APPDATA%")
+
+WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account1""", 1, False
+
+WScript.Sleep 5000
+
+WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account2""", 1, False
+```
 
 Save it as:
 
 `IdleOn - Both Accounts.vbs`
 
-The `5000` means **5 seconds**. It is only a startup delay; it does not confirm that the first instance has fully loaded. Increase it on slower systems if necessary.
+The `5000` means **5 seconds**. It gives the first instance time to start before the second one launches.
 
 If the first instance needs more time on a particular PC, change:
 
@@ -214,7 +245,16 @@ Both instances use the same game installation but different profile folders.
 
 Copy an existing account launcher and change the profile directory.
 
-For an additional account, copy [`IdleOn - Account Template.vbs`](<IdleOn - Account Template.vbs>). The template uses `IdleOn-Account4` so it does not overlap with the two included launchers. To create Account 3, change its `ProfilePath` line to `ProfilePath = AppData & "\IdleOn-Account3"`. Also set the `Exe` variable to your game's executable.
+For Account 3:
+
+```vbscript
+Set WshShell = CreateObject("WScript.Shell")
+
+Exe = "C:\PATH\TO\LegendsOfIdleon.exe"
+AppData = WshShell.ExpandEnvironmentStrings("%APPDATA%")
+
+WshShell.Run """" & Exe & """" & " --user-data-dir=""" & AppData & "\IdleOn-Account3""", 1, False
+```
 
 Save it as:
 
@@ -414,7 +454,7 @@ This project is a community setup guide and is not affiliated with Valve, Steam,
 - `IdleOn - Main Account.vbs` — starts Account 1
 - `IdleOn - Second Account.vbs` — starts Account 2
 - `IdleOn - Both Accounts.vbs` — starts Accounts 1 and 2
-- `IdleOn - Account Template.vbs` — additional-account template (preconfigured for Account 4)
+- `IdleOn - Account Template.vbs` — template for additional accounts
 - `.gitignore` — helps avoid committing local files
 - `LICENSE.txt` — project license
 
