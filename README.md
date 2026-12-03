@@ -172,7 +172,7 @@ Save it as:
 
 `IdleOn - Both Accounts.vbs`
 
-The `5000` means **5 seconds**. It gives the first instance time to start before the second one launches.
+The `5000` means **5 seconds**. It is only a startup delay; it does not confirm that the first instance has fully loaded. Increase it on slower systems if necessary.
 
 If the first instance needs more time on a particular PC, change:
 
@@ -454,7 +454,7 @@ This project is a community setup guide and is not affiliated with Valve, Steam,
 - `IdleOn - Main Account.vbs` — starts Account 1
 - `IdleOn - Second Account.vbs` — starts Account 2
 - `IdleOn - Both Accounts.vbs` — starts Accounts 1 and 2
-- `IdleOn - Account Template.vbs` — template for additional accounts
+- `IdleOn - Account Template.vbs` — additional-account template (preconfigured for Account 4)
 - `.gitignore` — helps avoid committing local files
 - `LICENSE.txt` — project license
 
