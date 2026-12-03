@@ -136,13 +136,7 @@ Double-click this file whenever you want to start both accounts.
 
 ## 6. Add more accounts
 
-For Account 3, copy an account launcher and change only:
-
-`IdleOn-Account2`
-
-to:
-
-`IdleOn-Account3`
+For Account 3, copy [`IdleOn - Account Template.vbs`](<IdleOn - Account Template.vbs>) and change its profile folder from `IdleOn-Account4` to `IdleOn-Account3`.
 
 For Account 4, use:
 
@@ -166,7 +160,7 @@ to:
 WScript.Sleep 8000
 ```
 
-The number is milliseconds, so `5000` = 5 seconds.
+The number is milliseconds, so `5000` = 5 seconds. This is a fixed delay, not a check that the first game has fully loaded.
 
 ## 8. Keep these files safe
 
