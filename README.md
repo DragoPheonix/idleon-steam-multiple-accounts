@@ -448,6 +448,10 @@ Steam Cloud behavior is separate from this profile-isolation method. Do not assu
 
 This project is a community setup guide and is not affiliated with Valve, Steam, or the developers/publishers of Legends of IdleOn.
 
+## IdleOn Multi-Account Manager (Phase 1)
+
+A configurable PowerShell launcher is now available alongside the original VBS launchers. See [MANAGER-SETUP.md](MANAGER-SETUP.md) for first-run configuration, account setup, duplicate-profile detection, launch-all commands, and logs. The manager stores its configuration and logs under `%APPDATA%\\IdleOnManager`.
+
 ## Repository files
 
 - `README.md` — complete setup guide
