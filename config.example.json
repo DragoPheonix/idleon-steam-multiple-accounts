@@ -1,0 +1,8 @@
+{
+  "executablePath": "C:\\PATH\\TO\\LegendsOfIdleon.exe",
+  "launchDelaySeconds": 5,
+  "accounts": [
+    { "id": "account-1", "name": "Main Account", "profilePath": "%APPDATA%\\IdleOn-Account1" },
+    { "id": "account-2", "name": "Second Account", "profilePath": "%APPDATA%\\IdleOn-Account2" }
+  ]
+}
