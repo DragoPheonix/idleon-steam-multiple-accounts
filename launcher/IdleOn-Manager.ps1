@@ -4,7 +4,7 @@ param(
     [switch]$All,
     [switch]$List,
     [switch]$Configure,
-    [ValidateRange(0, 120)][int]$DelaySeconds = -1
+    [int]$DelaySeconds = -1
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
